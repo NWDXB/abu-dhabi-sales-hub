@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Abu Dhabi Sales Intelligence Hub — by Nationwide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1A2B4A;--navy2:#243a61;--navy-pale:#EBF0F8;
+  --gold:#C9A84C;--gold-lt:#E8C97A;--gold-pale:#FBF5E6;--gold-bd:#D4B566;
+  --red:#C0392B;--red-lt:#FADBD8;
+  --sand:#F7F4EE;--white:#FFFFFF;
+  --g50:#F5F5F2;--g100:#ECEAE4;--g200:#D5D3CB;--g400:#9A9A92;--g600:#6B6B64;--g700:#55554F;
+  --text:#2A2A26;--muted:#6B6B64;--border:#E0DDD5;
+  --r:6px;--rlg:12px;
+  --sh-sm:0 1px 4px rgba(26,43,74,.07);
+  --sh:0 2px 12px rgba(26,43,74,.09);
+  --sh-lg:0 8px 32px rgba(26,43,74,.14);
+  --hh:58px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--sand);color:var(--text);-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--g50)}
+::-webkit-scrollbar-thumb{background:var(--g200);border-radius:2px}
+
+/* ═══ HEADER ═══ */
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hh);background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:1000;box-shadow:var(--sh-sm)}
+.hbrand{display:flex;align-items:center;gap:10px}
+.bmark{width:34px;height:34px;background:var(--navy);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bmark svg{width:18px;height:18px}
+.btitle{font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.15}
+.bsub{font-size:9.5px;font-weight:600;color:var(--gold);letter-spacing:.07em;text-transform:uppercase}
+.hright{display:flex;align-items:center;gap:8px}
+.ibtn{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--navy)}
+.ibtn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+.ibtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ═══ SEARCH ═══ */
+#sov{display:none;position:fixed;inset:0;background:rgba(26,43,74,.42);z-index:1100;align-items:flex-start;padding-top:68px}
+#sov.open{display:flex}
+.sbox{background:var(--white);width:min(560px,calc(100% - 32px));margin:0 auto;border-radius:var(--rlg);box-shadow:var(--sh-lg);overflow:hidden}
+.swrap{display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--border);gap:10px}
+.swrap svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#sinput{flex:1;border:none;outline:none;font-size:14px;font-family:'Inter',sans-serif;color:var(--text);padding:13px 0;background:transparent}
+#sres{max-height:340px;overflow-y:auto}
+.sr{padding:11px 14px;cursor:pointer;border-bottom:1px solid var(--g50);display:flex;align-items:flex-start;gap:10px;transition:background .1s}
+.sr:hover{background:var(--gold-pale)}
+.sr:last-child{border-bottom:none}
+.sr-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px}
+.sr-area{font-size:10px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.sr-name{font-size:13px;font-weight:500;color:var(--text)}
+.sr-sub{font-size:11px;color:var(--muted)}
+
+/* ═══ PAGE ═══ */
+#page{padding-top:var(--hh)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 24px}}
+
+/* ═══ MARKET OVERVIEW ═══ */
+#ov{background:var(--navy);padding:28px 0 32px}
+.ov-inner{max-width:1100px;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.ov-inner{padding:0 24px}}
+.ov-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.ov-ey{font-size:9.5px;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.ov-tl{font-size:20px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.ov-sr{font-size:10px;color:rgba(255,255,255,.4);font-style:italic}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:540px){.kg{grid-template-columns:repeat(4,1fr)}}
+.kp{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rlg);padding:14px 16px;position:relative;overflow:hidden}
+.kp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kl{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.kv{font-size:18px;font-weight:700;color:var(--white);line-height:1.2;font-variant-numeric:tabular-nums}
+.kv.g{color:var(--gold-lt)}
+.ks{font-size:10px;color:rgba(255,255,255,.38);margin-top:3px}
+.ovc{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.ovc{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.ovc{grid-template-columns:repeat(4,1fr)}}
+.ic{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rlg);padding:16px}
+.ict{font-size:9.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.icr{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);gap:8px;font-size:11.5px}
+.icr:last-child{border-bottom:none}
+.icl{color:rgba(255,255,255,.5);flex:1}
+.icv{color:var(--white);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.nq{display:flex;flex-direction:column}
+.nqr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:11.5px}
+.nqr:last-child{border-bottom:none}
+.nqn{font-size:12px;font-weight:800;color:var(--gold-lt);width:16px;flex-shrink:0}
+.nqf{font-size:14px}
+.nqname{font-weight:600;color:var(--white);flex:1}
+.nqnote{font-size:10px;color:rgba(255,255,255,.38);font-style:italic}
+.sbar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.sbr{display:flex;align-items:center;gap:8px;font-size:11.5px}
+.sbl{width:106px;color:rgba(255,255,255,.5);flex-shrink:0}
+.sbw{flex:1;height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.sbb{height:100%;border-radius:4px;background:var(--gold)}
+.sbp{font-size:11px;font-weight:700;color:var(--white);width:32px;text-align:right}
+.pt{width:100%;border-collapse:collapse;font-size:11.5px}
+.pt th{text-align:left;padding:5px 8px;font-weight:700;color:rgba(255,255,255,.38);font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid rgba(255,255,255,.1)}
+.pt td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--white)}
+.pt tr:last-child td{border-bottom:none}
+.pt td:first-child{color:var(--gold-lt);font-weight:700;width:28px}
+.rb{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:9px;font-weight:800;text-align:center;line-height:17px}
+
+/* ═══ MAP SECTION ═══ */
+#map-sec{background:var(--white);border-bottom:1px solid var(--border)}
+.map-container{position:relative;overflow:hidden;background:#D6E8F5;width:100%}
+.map-container img{width:100%;height:auto;display:block;object-fit:contain}
+/* SVG overlay sits on top of the map image, same dimensions */
+#map-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+#map-overlay svg{width:100%;height:100%;position:absolute;top:0;left:0}
+/* District highlight polygons */
+.dz{fill:var(--gold);fill-opacity:0;stroke:var(--gold);stroke-width:3;stroke-opacity:0;cursor:pointer;pointer-events:all;transition:fill-opacity .25s, stroke-opacity .25s}
+.dz:hover{fill-opacity:.25;stroke-opacity:.8}
+.dz.offmap{stroke-dasharray:10 8}
+.dz.active{fill:var(--red);fill-opacity:.35;stroke:var(--red);stroke-width:3;stroke-opacity:1}
+/* Label overlay on map */
+.mleg{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:var(--r);padding:7px 11px;font-size:10px;color:var(--navy);font-weight:500;display:flex;gap:10px;align-items:center;box-shadow:var(--sh-sm);z-index:10}
+.ld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.lg{background:var(--gold)}
+.lr{background:var(--red)}
+.mname{position:absolute;bottom:10px;left:10px;background:rgba(26,43,74,.88);color:var(--white);border-radius:var(--r);padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.02em;display:none;z-index:10;box-shadow:var(--sh-sm)}
+.mname.show{display:block}
+
+/* ═══ CHIPS ═══ */
+#chips{background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;overflow-x:auto;padding:8px 16px;gap:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:var(--hh);z-index:900}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:28px;padding:0 13px;border-radius:20px;border:1px solid var(--border);background:var(--g50);color:var(--muted);font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s;font-family:'Inter',sans-serif}
+.chip:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-pale)}
+.chip.active{background:var(--navy);border-color:var(--navy);color:var(--white);font-weight:600}
+
+/* ═══ MAIN ═══ */
+#main{padding:28px 0 0}
+
+/* Section header */
+.sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap}
+.sec-ey{font-size:9.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.sec-tl{font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.sec-ct{font-size:11px;color:var(--muted)}
+
+/* ═══ AREA INSIGHT CARDS ═══ */
+.acg{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:36px}
+@media(min-width:580px){.acg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.acg{grid-template-columns:repeat(3,1fr)}}
+.ac{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.ac:hover{box-shadow:var(--sh);border-color:var(--gold-bd)}
+.ac.active{border-color:var(--red);box-shadow:0 0 0 2px rgba(192,57,43,.12),var(--sh)}
+.act{padding:15px 17px 11px;position:relative;overflow:hidden;border-bottom:1px solid var(--g100)}
+.act::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-lt))}
+.ac.active .act::before{background:linear-gradient(90deg,var(--red),#E74C3C)}
+.acname{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:1px;letter-spacing:-.01em}
+.actier{font-size:9.5px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.ac.active .actier{color:var(--red)}
+.acarabic{font-size:11px;color:var(--muted);direction:rtl;margin-top:2px}
+.ackpis{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--g100)}
+.akp{padding:9px 13px;border-right:1px solid var(--g100);border-bottom:1px solid var(--g100)}
+.akp:nth-child(even){border-right:none}
+.akp:nth-last-child(-n+2){border-bottom:none}
+.akl{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.akv{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
+.akv.gold{color:var(--gold)}
+.acnats{padding:9px 13px 11px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--g100)}
+.nfl{font-size:15px}
+.nlbl{font-size:10px;color:var(--muted)}
+.actag{padding:0 13px 11px;font-size:10.5px;color:var(--g600);line-height:1.45;font-style:italic;padding-top:9px}
+
+/* ═══ PROJECT CARDS ═══ */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:36px}
+@media(min-width:600px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.pcard:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.pimg{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.pph svg{width:26px;height:26px;stroke:rgba(255,255,255,.25);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pph span{font-size:8.5px;color:rgba(255,255,255,.3);text-align:center;padding:0 8px;line-height:1.3}
+.abadge{position:absolute;top:8px;left:8px;background:rgba(26,43,74,.82);color:var(--white);font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;backdrop-filter:blur(4px);letter-spacing:.03em}
+.pstat{position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.03em}
+.ps-a{background:rgba(201,168,76,.9);color:#fff}
+.ps-s{background:rgba(85,85,79,.85);color:#fff}
+.ps-u{background:rgba(96,64,160,.85);color:#fff}
+.ps-l{background:rgba(160,80,16,.85);color:#fff}
+.pbody{padding:11px 13px;flex:1;display:flex;flex-direction:column}
+.pname{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3px}
+.pdev{font-size:10px;color:var(--gold);font-weight:600;margin-bottom:7px}
+.pprice{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.pprice span{font-size:9.5px;color:var(--muted);font-weight:400}
+.ptags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.ptag{font-size:9.5px;padding:2px 6px;border-radius:20px;font-weight:500;border:1px solid}
+.pt-t{background:var(--gold-pale);color:var(--gold);border-color:var(--gold-bd)}
+.pt-h{background:var(--g50);color:var(--g700);border-color:var(--g200)}
+.pt-p{background:var(--navy-pale);color:var(--navy);border-color:#C0CEDE}
+
+/* ═══ LANDMARKS SECTION ═══ */
+#landmarks{margin-bottom:40px}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){.lgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.lgrid{grid-template-columns:repeat(4,1fr)}}
+.lcard{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.lcard:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.limg{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.limg img{width:100%;height:100%;object-fit:cover;display:block}
+.liph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.liph svg{width:28px;height:28px;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ltag{position:absolute;top:8px;right:8px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.03em}
+.lt-op{background:rgba(26,43,74,.85);color:var(--white)}
+.lt-up{background:rgba(201,168,76,.9);color:var(--white)}
+.lcatbadge{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.88);color:var(--navy);font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;backdrop-filter:blur(4px);letter-spacing:.02em}
+.lbody{padding:11px 13px;flex:1;display:flex;flex-direction:column}
+.lname{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px}
+.lloc{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.lloc svg{width:11px;height:11px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ldesc{font-size:10.5px;color:var(--g600);line-height:1.45;margin-top:auto}
+
+.pimg .pph,.limg .liph{position:absolute;inset:0}
+.pimg img,.limg img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.pimg.img-failed img,.limg.img-failed img{display:none}
+.abadge,.pstat,.ltag,.lcatbadge{z-index:2}
+.pimg::after,.limg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.18));pointer-events:none}
+.grid-shell{position:relative;margin-bottom:10px;transition:max-height .22s ease;overflow:visible}
+.grid-shell.is-collapsed{max-height:430px;overflow:hidden}
+.grid-shell.is-collapsed::after{content:'';position:absolute;left:0;right:0;bottom:0;height:88px;background:linear-gradient(180deg,rgba(247,244,238,0),var(--sand));pointer-events:none}
+.more-row{display:flex;justify-content:center;margin:-14px 0 36px}
+.more-btn{min-height:34px;padding:0 16px;border-radius:20px;border:1px solid var(--gold-bd);background:var(--white);color:var(--navy);font-size:11.5px;font-weight:700;cursor:pointer;box-shadow:var(--sh-sm);transition:background .15s,border-color .15s,color .15s}
+.more-btn:hover{background:var(--gold-pale);border-color:var(--gold);color:var(--gold)}
+.more-btn[hidden]{display:none}
+@media(max-width:599px){.grid-shell.is-collapsed{max-height:390px}.grid-shell.is-collapsed::after{height:76px}}
+
+
+/* ═══ FOOTER ═══ */
+#ftr{text-align:center;padding:20px;font-size:10.5px;color:var(--g400);border-top:1px solid var(--border);background:var(--white);letter-spacing:.02em}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="hbrand">
+    <div class="bmark"><svg viewBox="0 0 18 18" fill="none"><path d="M9 1.5L1.5 6.5V16.5H6.5V11.5H11.5V16.5H16.5V6.5L9 1.5Z" fill="#C9A84C"/></svg></div>
+    <div><div class="btitle">Abu Dhabi Sales Intelligence Hub</div><div class="bsub">by Nationwide</div></div>
+  </div>
+  <div class="hright">
+    <button class="ibtn" id="sbtn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<div id="sov"><div class="sbox">
+  <div class="swrap">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+    <input id="sinput" type="text" placeholder="Search area, developer, project, or landmark…" autocomplete="off">
+  </div>
+  <div id="sres"></div>
+</div></div>
+
+<div id="page">
+
+<!-- ═══ MARKET OVERVIEW ═══ -->
+<section id="ov">
+  <div class="ov-inner">
+    <div class="ov-hd">
+      <div><div class="ov-ey">Abu Dhabi Real Estate</div><div class="ov-tl">Market Overview — Q1 2026</div></div>
+      <div class="ov-sr">ADREC Q1 2026 · ADREC Annual 2025 · Bayut 2025 · Knight Frank · ValuStrat</div>
+    </div>
+    <div class="kg">
+      <div class="kp"><div class="kl">Q1 2026 Transactions</div><div class="kv g">AED 66B</div><div class="ks">↑ 160.7% vs Q1 2025 — record quarter</div></div>
+      <div class="kp"><div class="kl">Full Year 2025</div><div class="kv">AED 142B</div><div class="ks">↑ 44% vs 2024 — annual record</div></div>
+      <div class="kp"><div class="kl">Residential Sales 2025</div><div class="kv">AED 76B</div><div class="ks">↑ 67% year-on-year</div></div>
+      <div class="kp"><div class="kl">FDI — Q1 2026 alone</div><div class="kv g">AED 8.27B</div><div class="ks">= Full year 2025 FDI in one quarter</div></div>
+    </div>
+    <div class="kg">
+      <div class="kp"><div class="kl">Apt Price Growth YoY</div><div class="kv">↑ 19%</div><div class="ks">Investment zones led</div></div>
+      <div class="kp"><div class="kl">Villa Price Growth YoY</div><div class="kv">↑ 13%</div><div class="ks">+63% since Q1 2020</div></div>
+      <div class="kp"><div class="kl">Apt Rental Growth YoY</div><div class="kv">↑ 21%</div><div class="ks">Investment zones 2025</div></div>
+      <div class="kp"><div class="kl">New Projects Launched</div><div class="kv">56</div><div class="ks">Registered in 2025 emirate-wide</div></div>
+    </div>
+    <div class="ovc">
+      <div class="ic">
+        <div class="ict">2025 Buyer Composition</div>
+        <div class="sbar">
+          <div class="sbr"><div class="sbl">Resident Expat</div><div class="sbw"><div class="sbb" style="width:51%;background:rgba(255,255,255,.55)"></div></div><div class="sbp">51%</div></div>
+          <div class="sbr"><div class="sbl">Emirati</div><div class="sbw"><div class="sbb" style="width:38%"></div></div><div class="sbp">38%</div></div>
+          <div class="sbr"><div class="sbl">Non-Resident FDI</div><div class="sbw"><div class="sbb" style="width:11%;background:#E74C3C"></div></div><div class="sbp">11%</div></div>
+        </div>
+        <div class="icr"><div class="icl">FDI growth since 2022</div><div class="icv">↑ 8× eightfold</div></div>
+        <div class="icr"><div class="icl">Nationalities Q1 2026</div><div class="icv">99 nationalities</div></div>
+        <div class="icr"><div class="icl">Cash transactions 2025</div><div class="icv">87% of all deals</div></div>
+        <div class="icr"><div class="icl">Off-plan share 2025</div><div class="icv">71% of residential</div></div>
+      </div>
+      <div class="ic">
+        <div class="ict">Top Nationality Markets — Public Data</div>
+        <div class="nq">
+          <div class="nqr"><div class="nqn">1</div><div class="nqf">🇬🇧</div><div class="nqname">United Kingdom</div><div class="nqnote">Non-dom reform</div></div>
+          <div class="nqr"><div class="nqn">2</div><div class="nqf">🇮🇳</div><div class="nqname">India</div><div class="nqnote">~20% of foreign pool</div></div>
+          <div class="nqr"><div class="nqn">3</div><div class="nqf">🇷🇺</div><div class="nqname">Russia</div><div class="nqnote">Premium villas</div></div>
+          <div class="nqr"><div class="nqn">4</div><div class="nqf">🇨🇳</div><div class="nqname">China</div><div class="nqnote">Off-plan branded</div></div>
+          <div class="nqr"><div class="nqn">5</div><div class="nqf">🇯🇴</div><div class="nqname">Jordan</div><div class="nqnote">Arab expat community</div></div>
+          <div class="nqr"><div class="nqn">6</div><div class="nqf">🇫🇷</div><div class="nqname">France</div><div class="nqnote">Saadiyat cultural</div></div>
+          <div class="nqr"><div class="nqn">7</div><div class="nqf">🇪🇬</div><div class="nqname">Egypt</div><div class="nqnote">Large expat community</div></div>
+          <div class="nqr"><div class="nqn">8</div><div class="nqf">🇺🇸</div><div class="nqname">United States</div><div class="nqnote">Recurring investor market</div></div>
+          <div class="nqr"><div class="nqn">9</div><div class="nqf">🇰🇿</div><div class="nqname">Kazakhstan</div><div class="nqnote">Safe-haven capital</div></div>
+          <div class="nqr"><div class="nqn">10</div><div class="nqf">🇦🇪</div><div class="nqname">GCC / Emirati</div><div class="nqnote">CRM validation required</div></div>
+        </div>
+      </div>
+      <div class="ic">
+        <div class="ict">Key Market Drivers</div>
+        <div class="icr"><div class="icl">Population growth (2024)</div><div class="icv">↑ 7.5% → 4.2M</div></div>
+        <div class="icr"><div class="icl">Non-oil GDP growth Q3 2025</div><div class="icv">↑ 7.6% YoY</div></div>
+        <div class="icr"><div class="icl">Sovereign credit rating</div><div class="icv">AA</div></div>
+        <div class="icr"><div class="icl">Personal income tax</div><div class="icv">0%</div></div>
+        <div class="icr"><div class="icl">Golden Visa (property)</div><div class="icv">AED 2M+</div></div>
+        <div class="icr"><div class="icl">Transfer fee</div><div class="icv">2% (vs 4% Dubai)</div></div>
+        <div class="icr"><div class="icl">Demand vs supply growth</div><div class="icv">+6% vs +2.6%</div></div>
+        <div class="icr"><div class="icl">Off-plan share 2025</div><div class="icv">71% of residential</div></div>
+      </div>
+      <div class="ic">
+        <div class="ict">Top Areas — Q1 2026 Value</div>
+        <table class="pt">
+          <thead><tr><th>#</th><th>Area</th><th>Q1 2026</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rb">1</span></td><td>Hudayriyat Island</td><td>AED 11.97B</td></tr>
+            <tr><td><span class="rb">2</span></td><td>Al Reem Island</td><td>AED 9.45B</td></tr>
+            <tr><td><span class="rb">3</span></td><td>Saadiyat Island</td><td>AED 8.8B</td></tr>
+            <tr><td><span class="rb">4</span></td><td>Yas Island</td><td>AED 5.5B+</td></tr>
+            <tr><td><span class="rb">5</span></td><td>Al Raha Beach</td><td>Stable growth</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAP SECTION ═══ -->
+<section id="map-sec">
+  <div class="map-container" id="map-container">
+    <!-- Provided Abu Dhabi tourist map as background image -->
+    <img id="map-img" src="assets/abu-dhabi-tourist-map.png" alt="Abu Dhabi area map with Saadiyat, Reem, Hudayriyat, Yas, Al Raha and Masdar" style="width:100%;display:block">
+    <!-- Interactive overlay SVG - aligned to the provided 1672 x 941 PNG map -->
+    <div id="map-overlay">
+      <svg id="overlay-svg" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <!-- SAADIYAT ISLAND - yellow island and cultural district at top centre -->
+        <polygon id="dz-saadiyat-island" class="dz" data-area="saadiyat-island" data-name="Saadiyat Island"
+          points="528,116 594,99 650,68 710,27 766,0 849,0 846,73 820,142 797,218 771,337 700,318 628,302 575,269 536,210"/>
+
+        <!-- AL REEM ISLAND - blue island immediately east of Al Maryah Island -->
+        <polygon id="dz-al-reem-island" class="dz" data-area="al-reem-island" data-name="Al Reem Island"
+          points="552,252 613,231 667,246 716,291 716,357 681,403 620,430 563,397 541,326"/>
+
+        <!-- HUDAYRIYAT ISLAND - purple island south-west of Abu Dhabi island -->
+        <polygon id="dz-hudayriyat-island" class="dz" data-area="hudayriyat-island" data-name="Hudayriyat Island"
+          points="111,504 207,528 335,625 464,711 579,828 615,883 513,913 389,829 257,739 132,653"/>
+
+        <!-- YAS ISLAND - green entertainment district on the eastern side of the map -->
+        <polygon id="dz-yas-island" class="dz" data-area="yas-island" data-name="Yas Island"
+          points="1186,491 1269,473 1375,470 1473,510 1503,594 1455,669 1331,682 1216,628 1167,548"/>
+
+        <!-- AL RAHA BEACH - pink coastal strip running west-east under Yas Island -->
+        <polygon id="dz-al-raha-beach" class="dz" data-area="al-raha-beach" data-name="Al Raha Beach"
+          points="965,703 1108,690 1260,678 1386,682 1331,735 1164,745 1012,729"/>
+
+        <!-- MASDAR CITY - teal airport/free-zone area at the lower right -->
+        <polygon id="dz-masdar-city" class="dz" data-area="masdar-city" data-name="Masdar City"
+          points="871,740 1056,719 1231,709 1419,690 1607,724 1672,812 1556,941 918,941 813,832"/>
+
+        <!-- AL JURF / GHANTOOT - outside this tourist-map crop, east toward Dubai -->
+        <polygon id="dz-al-jurf" class="dz offmap" data-area="al-jurf" data-name="Al Jurf / Ghantoot - east toward Dubai"
+          points="1588,426 1672,426 1672,665 1584,648 1547,548"/>
+    </div>
+    <div class="mleg">
+      <div class="ld lg"></div><span>Investment zone</span>
+      <div class="ld lr"></div><span>Selected area</span>
+    </div>
+    <div class="mname" id="mname"></div>
+  </div>
+</section>
+
+<!-- CHIPS -->
+<div id="chips"></div>
+
+<!-- MAIN -->
+<main id="main">
+  <div class="wrap">
+
+    <!-- Area Cards -->
+    <div style="margin-bottom:36px">
+      <div class="sec-hdr">
+        <div><div class="sec-ey">Investment Districts</div><div class="sec-tl" id="cards-tl">All Areas — Market Snapshot</div></div>
+        <div class="sec-ct" id="cards-ct">7 investment zones · Select an area to filter</div>
+      </div>
+      <div class="acg" id="acg"></div>
+    </div>
+
+    <!-- Projects -->
+    <div style="margin-bottom:36px">
+      <div class="sec-hdr">
+        <div><div class="sec-ey">Active Projects</div><div class="sec-tl" id="proj-tl">All Active Projects</div></div>
+        <div class="sec-ct" id="proj-ct"></div>
+      </div>
+      <div class="grid-shell is-collapsed" id="projects-shell"><div class="pgrid" id="pgrid"></div></div>
+      <div class="more-row"><button class="more-btn" id="projects-more" type="button">Show more projects</button></div>
+    </div>
+
+    <!-- Landmarks & Attractions -->
+    <div id="landmarks">
+      <div class="sec-hdr">
+        <div><div class="sec-ey">Landmarks &amp; Attractions</div><div class="sec-tl" id="lm-tl">Abu Dhabi — Museums, Culture &amp; Destinations</div></div>
+        <div class="sec-ct" id="lm-ct"></div>
+      </div>
+      <div class="grid-shell is-collapsed" id="landmarks-shell"><div class="lgrid" id="lgrid"></div></div>
+      <div class="more-row"><button class="more-btn" id="landmarks-more" type="button">Show more landmarks</button></div>
+    </div>
+
+  </div>
+</main>
+
+<footer id="ftr">
+  Abu Dhabi Sales Intelligence Hub by Nationwide &nbsp;·&nbsp; Internal use only &nbsp;·&nbsp;
+  Sources: ADREC Q1 2026 · ADREC 2025 · Bayut 2025 · Property Finder · ValuStrat Q1 2026 · Knight Frank H1 2025
+</footer>
+</div>
+
+<script>
+// ══════════════════════════════════
+// AREA DATA
+// ══════════════════════════════════
+const AREAS=[
+  {id:"saadiyat-island",name:"Saadiyat Island",arabic:"جزيرة السعديات",tier:"Luxury Waterfront",zone:"Freehold — Investment Zone",
+   tagline:"Cultural capital — Louvre, Guggenheim (2026), Zayed Museum, NYU, 9km of white beach",
+   kpis:[{l:"Avg. Price/sqft",v:"AED 1,800–2,800"},{l:"Rental Yield",v:"4.5%–6%"},{l:"Price Growth YoY",v:"↑ 27%",g:true},{l:"2025 Sales",v:"AED 13.7B",g:true}],
+   flags:["🇦🇪","🇷🇺","🇬🇧","🇨🇳","🇫🇷"]},
+  {id:"al-reem-island",name:"Al Reem Island",arabic:"جزيرة الريم",tier:"Established Core — Urban Waterfront",zone:"Freehold — ADGM Jurisdiction",
+   tagline:"Highest off-plan appreciation (+38% YoY), up to 8.5% yield, #2 Abu Dhabi Q1 2026",
+   kpis:[{l:"Price/sqft (Ready)",v:"AED 900–1,400"},{l:"Rental Yield",v:"6.2%–8.5%",g:true},{l:"Off-Plan Growth",v:"↑ 38%",g:true},{l:"Q1 2026 Sales",v:"AED 9.45B"}],
+   flags:["🇮🇳","🇬🇧","🇷🇺","🇪🇬","🇯🇴"]},
+  {id:"hudayriyat-island",name:"Hudayriyat Island",arabic:"جزيرة الحديريات",tier:"Emerging Premium — Sports & Wellness",zone:"Freehold — Investment Zone",
+   tagline:"#1 Abu Dhabi Q1 2026 — AED 11.97B. Modon sovereign-backed, only 2,776 units to 2030",
+   kpis:[{l:"Avg. Villa psf",v:"~AED 1,300"},{l:"Yield (Projected)",v:"7%–8%",g:true},{l:"Q1 2026 Rank",v:"#1 Abu Dhabi",g:true},{l:"Supply to 2030",v:"~2,776 units"}],
+   flags:["🇦🇪","🇷🇺","🇬🇧","🇨🇳","🇮🇳"]},
+  {id:"yas-island",name:"Yas Island",arabic:"جزيرة ياس",tier:"Luxury Waterfront — Entertainment Hub",zone:"Freehold — Investment Zone",
+   tagline:"Ferrari World, Warner Bros., Disney Abu Dhabi incoming — net rental yield 7.5%",
+   kpis:[{l:"Avg. Price/sqft",v:"AED 1,200–1,800"},{l:"Net Rental Yield",v:"7.5%",g:true},{l:"Price Growth YoY",v:"↑ 24%",g:true},{l:"Q1 2026 Sales",v:"AED 5.5B+"}],
+   flags:["🇬🇧","🇨🇳","🇯🇴","🇦🇪","🇮🇳"]},
+  {id:"al-raha-beach",name:"Al Raha Beach",arabic:"شاطئ الراحة",tier:"Established Core — Waterfront Family",zone:"Freehold — Investment Zone",
+   tagline:"120,000 residents, 8km waterfront, 15 min airport — #1 luxury villa ROI 6.09%",
+   kpis:[{l:"Avg. Price/sqft",v:"AED 1,100–1,600"},{l:"Luxury Villa ROI",v:"6.09%",g:true},{l:"Price Growth",v:"↑ 17.3%"},{l:"Expat Buyers",v:"~84%"}],
+   flags:["🇮🇳","🇬🇧","🇵🇭","🇵🇰","🇪🇬"]},
+  {id:"masdar-city",name:"Masdar City",arabic:"مدينة مصدر",tier:"Mid-Tier — Sustainable Smart City",zone:"Freehold — Free Zone",
+   tagline:"Highest villa ROI in Abu Dhabi (8.98%) — Mubadala sovereign, 100% renewable energy",
+   kpis:[{l:"Avg. Price/sqft",v:"AED 1,200–1,600"},{l:"Apt Yield",v:"7%–9.5%",g:true},{l:"Villa ROI 2025",v:"8.98%",g:true},{l:"Energy",v:"100% Renewable"}],
+   flags:["🇮🇳","🇬🇧","🇩🇪","🇵🇰","🇺🇸"]},
+  {id:"al-jurf",name:"Al Jurf",arabic:"الجرف — غنتوت",tier:"Emerging Luxury — Coastal Reserve",zone:"Freehold — Investment Zone",
+   tagline:"The Emirati Riviera — #1 luxury off-plan villa (Bayut 2025). SHA wellness opening 2026",
+   kpis:[{l:"Entry Villa",v:"From AED 4.4M"},{l:"Bayut 2025 Rank",v:"#1 Luxury Villa",g:true},{l:"Coastline",v:"1.6km Natural"},{l:"SHA Emirates",v:"Opening 2026"}],
+   flags:["🇦🇪","🇸🇦","🇬🇧","🇷🇺","🇰🇼"]}
+];
+
+// ══════════════════════════════════
+// PROJECTS DATA
+// ══════════════════════════════════
+const AREA_GR={
+  "saadiyat-island":["#1A2B4A","#2E4A7A"],
+  "al-reem-island":["#1A3A5A","#1A4A6A"],
+  "hudayriyat-island":["#1A3A2A","#2A5A3A"],
+  "yas-island":["#2A1A4A","#4A2A6A"],
+  "al-raha-beach":["#1A3545","#1A5060"],
+  "masdar-city":["#253A1A","#3A5A2A"],
+  "al-jurf":["#3A2A1A","#5A4020"]
+};
+
+const PROJECTS=[
+  {area:"yas-island",an:"Yas Island",dev:"Aldar",name:"Yas Living",type:"Apartment",price:"From AED 891K",handover:"2027",pp:"Flexible",s:"a"},
+  {area:"yas-island",an:"Yas Island",dev:"Aldar",name:"Sama Yas",type:"Apartment",price:"Enquire",handover:"2027",pp:"Flexible",s:"a"},
+  {area:"yas-island",an:"Yas Island",dev:"Aldar",name:"Yas Links Luxury Living",type:"Apt / Villa",price:"From AED 1.2M",handover:"2027",pp:"60/40",s:"a"},
+  {area:"yas-island",an:"Yas Island",dev:"Aldar",name:"Waldorf Astoria Residences Yas",type:"Apartment",price:"SOLD OUT",handover:"2027",pp:"—",s:"s"},
+  {area:"yas-island",an:"Yas Island",dev:"Ohana Real Estate",name:"Manchester City Branded Residences",type:"Apartment",price:"Enquire",handover:"2027",pp:"Flexible",s:"a"},
+  {area:"yas-island",an:"Yas Island",dev:"Emirates Developments",name:"Stellar by Elie Saab",type:"Apartment",price:"From AED 1.5M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"yas-island",an:"Yas Island",dev:"Nord Development",name:"Novayas",type:"Apartment",price:"From AED 950K",handover:"2026",pp:"60/40",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Baccarat Residences",type:"Apartment",price:"From AED 6M",handover:"2028",pp:"50/50",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"The Row Saadiyat",type:"Villa",price:"From AED 8M",handover:"2027",pp:"60/40",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Mamsha Gardens B",type:"Apartment",price:"From AED 1.8M",handover:"2026",pp:"40/60",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Mamsha Palm",type:"Apartment",price:"From AED 2.1M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Saadiyat Lagoons Phase 2",type:"Villa",price:"From AED 4.5M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Nobu Residences 2",type:"Apartment",price:"From AED 5M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Faya Al Saadiyat",type:"Apartment",price:"From AED 1.5M",handover:"2026",pp:"60/40",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"The Fountain View Residences",type:"Apartment",price:"From AED 2M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Ethir",type:"Apartment",price:"Enquire",handover:"2028",pp:"Flexible",s:"u"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Aldar",name:"Al Sidr",type:"Villa / Townhouse",price:"From AED 5M",handover:"2028",pp:"50/50",s:"u"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Al Ain Holding",name:"Vida Residences",type:"Apartment",price:"From AED 2.5M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"saadiyat-island",an:"Saadiyat Island",dev:"Reportage Real Estate",name:"Sensi by Reportage",type:"Apartment",price:"From AED 1.2M",handover:"2027",pp:"1% Monthly",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Modon",name:"Tara Park",type:"Apartment",price:"From AED 700K",handover:"2026",pp:"60/40",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Radiant Enterprises",name:"Radiant Bridges",type:"Apartment",price:"From AED 600K",handover:"2026",pp:"60/40",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"One Development",name:"One Residence",type:"Apartment",price:"From AED 900K",handover:"2026",pp:"50/50",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"One Development",name:"Joud Residence",type:"Apartment",price:"From AED 750K",handover:"2026",pp:"50/50",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"IMKAN",name:"Sunstone Residences",type:"Apartment",price:"From AED 800K",handover:"2027",pp:"40/60",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Reportage Real Estate",name:"The District",type:"Apartment",price:"From AED 550K",handover:"2026",pp:"1% Monthly",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Royal Development Holding",name:"Rotana Residences North Tower",type:"Apartment",price:"From AED 900K",handover:"2027",pp:"40/60",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"East & West Properties",name:"Rixos Al Reem Residences",type:"Apartment",price:"From AED 1.1M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Mered",name:"Riviera Residences",type:"Apartment",price:"From AED 1.2M",handover:"2028",pp:"40/60",s:"a"},
+  {area:"al-reem-island",an:"Al Reem Island",dev:"Tiger Properties",name:"Renad Tower",type:"Apartment",price:"From AED 500K",handover:"2026",pp:"60/40",s:"a"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Hudayriyat Golf Estate",type:"Villa",price:"From AED 10M",handover:"TBC",pp:"40/60",s:"u"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Bashayer Residences 1&2",type:"Apartment",price:"From AED 1.2M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Bashayer Villas Phase 2",type:"Villa",price:"From AED 4.5M",handover:"2028",pp:"40/60",s:"a"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Nawayef East A",type:"Villa",price:"From AED 6M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Nawayef West Heights",type:"Villa",price:"From AED 8M",handover:"2028",pp:"50/50",s:"a"},
+  {area:"hudayriyat-island",an:"Hudayriyat Island",dev:"Modon",name:"Nawayef Village (Mansions)",type:"Mansion",price:"From AED 41M",handover:"2028",pp:"40/60",s:"l"},
+  {area:"masdar-city",an:"Masdar City",dev:"Taraf Properties",name:"Fay Hills",type:"Villa / Townhouse",price:"From AED 1.8M",handover:"2026",pp:"60/40",s:"a"},
+  {area:"masdar-city",an:"Masdar City",dev:"Taraf Properties",name:"Fay Valley",type:"Villa",price:"From AED 2.5M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"masdar-city",an:"Masdar City",dev:"Reportage Real Estate",name:"The Gate Masdar City",type:"Apartment",price:"From AED 600K",handover:"2026",pp:"1% Monthly",s:"a"},
+  {area:"masdar-city",an:"Masdar City",dev:"Reportage Real Estate",name:"Sila by Reportage",type:"Apartment",price:"From AED 650K",handover:"2027",pp:"1% Monthly",s:"a"},
+  {area:"masdar-city",an:"Masdar City",dev:"Burtville",name:"Bab Al Qasr Resort Residence",type:"Apartment",price:"From AED 700K",handover:"2026",pp:"40/60",s:"a"},
+  {area:"al-jurf",an:"Al Jurf",dev:"ORA Developers",name:"Bayn Waterway",type:"Villa",price:"From AED 5M",handover:"2028",pp:"50/50",s:"a"},
+  {area:"al-jurf",an:"Al Jurf",dev:"ORA Developers",name:"Bayn Lagoon",type:"Villa",price:"From AED 5.5M",handover:"2028",pp:"50/50",s:"a"},
+  {area:"al-jurf",an:"Al Jurf",dev:"ORA Developers",name:"Views 3 at Bayn",type:"Apt / Townhouse",price:"From AED 2M",handover:"2028",pp:"50/50",s:"a"},
+  {area:"al-jurf",an:"Al Jurf",dev:"Ohana Real Estate",name:"Jacob & Co. Beachfront Living",type:"Villa",price:"From AED 12M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"al-raha-beach",an:"Al Raha Beach",dev:"Emirates Limited Investment",name:"Hilton Residences Abu Dhabi Al Raha",type:"Apartment",price:"From AED 1.5M",handover:"2027",pp:"50/50",s:"a"},
+  {area:"al-raha-beach",an:"Al Raha Beach",dev:"Reportage Real Estate",name:"Baia by Reportage",type:"Apartment",price:"From AED 800K",handover:"2027",pp:"1% Monthly",s:"a"},
+  {area:"al-raha-beach",an:"Al Raha Beach",dev:"Cosmo Developments",name:"Brabus Island Chapter Two",type:"Apartment",price:"From AED 2.5M",handover:"2027",pp:"40/60",s:"a"},
+  {area:"al-raha-beach",an:"Al Raha Beach",dev:"ICT Real Estate",name:"Juman 1",type:"Apartment",price:"From AED 900K",handover:"2026",pp:"50/50",s:"a"},
+  {area:"al-raha-beach",an:"Al Raha Beach",dev:"ICT Real Estate",name:"Luluat Marina Residences",type:"Apartment",price:"From AED 1.1M",handover:"2027",pp:"50/50",s:"a"}
+];
+
+// ══════════════════════════════════
+// LANDMARKS DATA
+// ══════════════════════════════════
+const LANDMARKS=[
+  // SAADIYAT ISLAND
+  {area:"saadiyat-island",name:"Louvre Abu Dhabi",cat:"Museum",loc:"Saadiyat Island",status:"operating",
+   desc:"World-renowned art and civilization museum. Iconic dome by Jean Nouvel. The anchor of Saadiyat's cultural district.",
+   img:"assets/attractions/louvre-abu-dhabi.webp"},
+  {area:"saadiyat-island",name:"Guggenheim Abu Dhabi",cat:"Museum",loc:"Saadiyat Island",status:"upcoming",
+   desc:"Frank Gehry-designed contemporary art museum. Opening 2026. Set to be the largest Guggenheim in the world.",
+   img:""},
+  {area:"saadiyat-island",name:"Zayed National Museum",cat:"Museum",loc:"Saadiyat Island",status:"upcoming",
+   desc:"National museum dedicated to the UAE's founder and heritage. Norman Foster design. Opening anticipated 2026.",
+   img:""},
+  {area:"saadiyat-island",name:"Manarat Al Saadiyat",cat:"Arts Centre",loc:"Saadiyat Island",status:"operating",
+   desc:"Major exhibitions and cultural events venue. Home to Abu Dhabi Art Fair and international shows year-round.",
+   img:""},
+  {area:"saadiyat-island",name:"NYU Abu Dhabi",cat:"University",loc:"Saadiyat Island",status:"operating",
+   desc:"Top-ranked US liberal arts university. Attracts international academics and students. Key resident community driver.",
+   img:"assets/attractions/nyu-abu-dhabi.jpg"},
+  {area:"saadiyat-island",name:"Abrahamic Family House",cat:"Cultural",loc:"Saadiyat Island",status:"operating",
+   desc:"Mosque, church, and synagogue on one campus. Designed by David Adjaye. Symbol of Abu Dhabi's interfaith vision.",
+   img:"assets/attractions/abrahamic-family-house.webp"},
+  {area:"saadiyat-island",name:"teamLab Phenomena Abu Dhabi",cat:"Arts Centre",loc:"Saadiyat Cultural District",status:"operating",
+   desc:"Immersive experiential art museum by teamLab, adding a major cultural anchor to Saadiyat's museum district.",
+   img:"assets/attractions/teamlab-phenomena.jpg"},
+  // YAS ISLAND
+  {area:"yas-island",name:"Ferrari World Abu Dhabi",cat:"Theme Park",loc:"Yas Island",status:"operating",
+   desc:"World's largest indoor theme park. Home to Formula Rossa — the world's fastest roller coaster. Iconic red roof.",
+   img:"assets/attractions/ferrari-world-abu-dhabi.webp"},
+  {area:"yas-island",name:"Yas Waterworld",cat:"Theme Park",loc:"Yas Island",status:"operating",
+   desc:"Emirati-themed waterpark with 40+ rides. Expanded July 2025. One of the world's top-ranked waterparks.",
+   img:"assets/attractions/yas-waterworld.avif"},
+  {area:"yas-island",name:"Warner Bros. World Abu Dhabi",cat:"Theme Park",loc:"Yas Island",status:"operating",
+   desc:"Indoor theme park featuring DC Comics and Looney Tunes. Six immersive themed lands entirely indoors.",
+   img:""},
+  {area:"yas-island",name:"Disney Abu Dhabi",cat:"Theme Park",loc:"Yas Island",status:"upcoming",
+   desc:"Disney's first theme park in the Middle East. Confirmed for Yas Island. A major future tourism and real-estate demand catalyst.",
+   img:"assets/attractions/disney-abu-dhabi.avif"},
+  // HUDAYRIYAT ISLAND
+  {area:"hudayriyat-island",name:"Velodrome Abu Dhabi",cat:"Sports",loc:"Hudayriyat Island",status:"upcoming",
+   desc:"Professional cycling velodrome and outdoor track. Part of Hudayriyat's sports, wellness and lifestyle positioning.",
+   img:"assets/attractions/velodrome-abu-dhabi.jpg"},
+  // ABU DHABI / CITYWIDE DESTINATIONS
+  {area:null,name:"Sheikh Zayed Grand Mosque",cat:"Mosque",loc:"Abu Dhabi City",status:"operating",
+   desc:"One of the world's largest mosques. 40,000+ worshippers capacity. 82 domes, 1,000+ columns, iconic chandelier.",
+   img:"assets/attractions/sheikh-zayed-grand-mosque.png"},
+  {area:null,name:"Qasr Al Watan",cat:"Palace / Museum",loc:"Abu Dhabi City",status:"operating",
+   desc:"Presidential palace open to public. Stunning architecture, House of Knowledge library, light and motion show.",
+   img:""},
+  {area:"al-reem-island",name:"Reem Central Park",cat:"Park",loc:"Al Reem Island",status:"operating",
+   desc:"1,000,000 sqft waterfront park with cycling, jogging, water features and outdoor activities. Community landmark.",
+   img:""},
+  {area:null,name:"Sphere Abu Dhabi",cat:"Entertainment",loc:"Abu Dhabi",status:"upcoming",
+   desc:"Planned next-generation entertainment venue expected to add a major global events and visitor draw to Abu Dhabi.",
+   img:"assets/attractions/sphere-abu-dhabi.jpeg"}
+];
+
+// ══════════════════════════════════
+// STATE & RENDERING
+// ══════════════════════════════════
+let activeArea=null;
+
+function buildChips(){
+  const el=document.getElementById('chips');
+  const all=document.createElement('button');
+  all.className='chip active';all.textContent='All Areas';all.dataset.id='all';
+  all.onclick=()=>selectArea(null);el.appendChild(all);
+  AREAS.forEach(a=>{
+    const b=document.createElement('button');
+    b.className='chip';b.textContent=a.name;b.dataset.id=a.id;
+    b.onclick=()=>selectArea(a.id);el.appendChild(b);
+  });
+}
+
+function stLabel(s){
+  if(s==='s')return{cls:'ps-s',txt:'Sold Out'};
+  if(s==='u')return{cls:'ps-u',txt:'Upcoming'};
+  if(s==='l')return{cls:'ps-l',txt:'Limited'};
+  return{cls:'ps-a',txt:'Active Sales'};
+}
+
+function buildAreaCards(){
+  const grid=document.getElementById('acg');
+  grid.innerHTML='';
+  const vis=activeArea?AREAS.filter(a=>a.id===activeArea):AREAS;
+  document.getElementById('cards-tl').textContent=activeArea?AREAS.find(a=>a.id===activeArea).name+' — Market Snapshot':'All Areas — Market Snapshot';
+  document.getElementById('cards-ct').textContent=vis.length+' investment zone'+(vis.length!==1?'s':'')+' · Click to select / deselect';
+  vis.forEach(area=>{
+    const c=document.createElement('div');
+    c.className='ac'+(activeArea===area.id?' active':'');
+    c.onclick=()=>selectArea(area.id===activeArea?null:area.id);
+    c.innerHTML=`<div class="act"><div class="acname">${area.name}</div><div class="actier">${area.tier}</div><div class="acarabic">${area.arabic}</div></div>
+      <div class="ackpis">${area.kpis.map(k=>`<div class="akp"><div class="akl">${k.l}</div><div class="akv${k.g?' gold':''}">${k.v}</div></div>`).join('')}</div>
+      <div class="acnats"><span class="nlbl">Top buyers:</span>${area.flags.map(f=>`<span class="nfl">${f}</span>`).join('')}</div>
+      <div class="actag">${area.tagline}</div>`;
+    grid.appendChild(c);
+  });
+}
+
+
+const AREA_PROJECT_IMAGES={
+  "saadiyat-island":[
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Al_Jubail_Saadiyat_Island_aerial_view.jpg/1280px-Al_Jubail_Saadiyat_Island_aerial_view.jpg",
+    "https://upload.wikimedia.org/wikipedia/en/thumb/5/55/LouvreAD_exterior.jpg/960px-LouvreAD_exterior.jpg",
+    "https://asset.aldar.com/damascus/launch/mp-mamsha-garden/banner360_image.webp",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Abrahamic_Family_House_%28exterior%29.jpg/800px-Abrahamic_Family_House_%28exterior%29.jpg"
+  ],
+  "yas-island":[
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Yas_Marina_Circuit_%2B_Ferrari_World_-Abu_Dhabi.jpg/1280px-Yas_Marina_Circuit_%2B_Ferrari_World_-Abu_Dhabi.jpg",
+    "https://asset.aldar.com/damascus/launch/mp-yas-living/yas_living_about_video_thumb.webp",
+    "https://upload.wikimedia.org/wikipedia/en/thumb/3/32/Warner_Bros._World_Abu_Dhabi_01.jpg/960px-Warner_Bros._World_Abu_Dhabi_01.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Yas_Marina_Circuit.png/960px-Yas_Marina_Circuit.png"
+  ],
+  "al-reem-island":[
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Al_reem_island.jpg/1280px-Al_reem_island.jpg",
+    "https://www.reemmall.ae/wp-content/uploads/2025/07/image4.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/1280px-Abu_dhabi_skylines_2014.jpg"
+  ],
+  "hudayriyat-island":[
+    "https://www.surfabudhabi.com/images/default-source/surfimage/mainwave2.png",
+    "https://www.hudayriyatisland.ae/en/img/asset/YXNzZXRzL2JyYW5kL2xvZ28tb2cucG5n/logo-og.png?w=1200&h=630&fit=crop&fm=webp&s=f7458353c241e8150f6d28d38eea584b",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/1280px-Abu_dhabi_skylines_2014.jpg"
+  ],
+  "masdar-city":[
+    "https://masdarcity.ae/images/default-source/default-album/downloadb2af1b87d1c34350abbdb24ade240859.jpg?sfvrsn=d16c588e_3",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/1280px-Abu_dhabi_skylines_2014.jpg"
+  ],
+  "al-jurf":[
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Al_Raha_Beach%2C_Abu_Dhabi.jpg/1280px-Al_Raha_Beach%2C_Abu_Dhabi.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/1280px-Abu_dhabi_skylines_2014.jpg"
+  ],
+  "al-raha-beach":[
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Al_Raha_Beach%2C_Abu_Dhabi.jpg/1280px-Al_Raha_Beach%2C_Abu_Dhabi.jpg",
+    "https://alqana.ae/wp-content/uploads/2025/08/Al-Qana.webp",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Abu_dhabi_skylines_2014.jpg/1280px-Abu_dhabi_skylines_2014.jpg"
+  ]
+};
+
+const PROJECT_IMAGE_OVERRIDES={
+  "Yas Living":"https://asset.aldar.com/damascus/launch/mp-yas-living/yas_living_about_video_thumb.webp",
+  "Sama Yas":"https://asset.aldar.com/damascus/launch/mp-yas-living/yas_living_about_video_thumb.webp",
+  "Mamsha Gardens B":"https://asset.aldar.com/damascus/launch/mp-mamsha-garden/banner360_image.webp",
+  "Saadiyat Lagoons Phase 2":"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Al_Jubail_Saadiyat_Island_aerial_view.jpg/1280px-Al_Jubail_Saadiyat_Island_aerial_view.jpg"
+};
+
+const LANDMARK_IMAGES={
+  "Louvre Abu Dhabi":"assets/attractions/louvre-abu-dhabi.webp",
+  "Guggenheim Abu Dhabi":"https://www.thenationalnews.com/resizer/v2/CZDYTTUINBE4VNSII73FY5DYM4.jpg?smart=true&auth=dc7e2b86fe7008ad35f46ee9dedbaeb7ccc9e4fa0a30551df7228a094576e550&width=1200&height=630",
+  "Zayed National Museum":"https://visitabudhabi.ae/-/media/project/vad/things-to-do/culture-mfd/museums-and-art/zayed-national-museum/header/znm-header.jpg?rev=8f0e731aa740434d90bad8fac4d019a5",
+  "Manarat Al Saadiyat":"https://visitabudhabi.ae/-/media/project/vad/things-to-do/culture-mfd/museums-and-art/manarat-al-saadiyat/banner/manarat-al-saadiyat-banner.jpg?rev=97074e4d58c4408f96beac9bfb590b3d",
+  "NYU Abu Dhabi":"assets/attractions/nyu-abu-dhabi.jpg",
+  "Abrahamic Family House":"assets/attractions/abrahamic-family-house.webp",
+  "teamLab Phenomena Abu Dhabi":"assets/attractions/teamlab-phenomena.jpg",
+  "Ferrari World Abu Dhabi":"assets/attractions/ferrari-world-abu-dhabi.webp",
+  "Yas Waterworld":"assets/attractions/yas-waterworld.avif",
+  "Warner Bros. World Abu Dhabi":"https://static.myconnect.ae/-/media/yasconnect/project/wbw/hero-panel/warner-bros-world-abu-dhabi-entrance.jpg",
+  "Disney Abu Dhabi":"assets/attractions/disney-abu-dhabi.avif",
+  "Velodrome Abu Dhabi":"assets/attractions/velodrome-abu-dhabi.jpg",
+  "Sheikh Zayed Grand Mosque":"assets/attractions/sheikh-zayed-grand-mosque.png",
+  "Qasr Al Watan":"https://cdn-imgix.headout.com/media/images/c43e40c7c93253ed7a5425b7512ddac6-1685-dubai-08-dubai--attractions_qasr-al-watan-01.jpg",
+  "Reem Central Park":"https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Al_reem_island.jpg/1280px-Al_reem_island.jpg",
+  "Sphere Abu Dhabi":"assets/attractions/sphere-abu-dhabi.jpeg"
+};
+
+function textHash(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}return h;}
+function projectImage(p){const override=PROJECT_IMAGE_OVERRIDES[p.name];if(override)return override;const pool=AREA_PROJECT_IMAGES[p.area]||AREA_PROJECT_IMAGES["al-raha-beach"];return pool[textHash(p.name)%pool.length];}
+function landmarkImage(lm){return lm.img||LANDMARK_IMAGES[lm.name]||projectImage({area:lm.area||"al-raha-beach",name:lm.name});}
+function escAttr(v){return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildProjects(){
+  const grid=document.getElementById('pgrid');
+  grid.innerHTML='';
+  const vis=activeArea?PROJECTS.filter(p=>p.area===activeArea):PROJECTS;
+  const aname=activeArea?AREAS.find(a=>a.id===activeArea)?.name:null;
+  document.getElementById('proj-tl').textContent=aname?aname+' — Active Projects':'All Active Projects';
+  document.getElementById('proj-ct').textContent=vis.length+' project'+(vis.length!==1?'s':'')+' currently marketing';
+  if(!vis.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-size:13px">No projects in this area yet.</div>`;
+    refreshCollapsibles();
+    return;
+  }
+  vis.forEach(p=>{
+    const gr=AREA_GR[p.area]||["#1A2B4A","#243a61"];
+    const st=stLabel(p.s);
+    const img=projectImage(p);
+    const c=document.createElement('div');c.className='pcard';
+    c.innerHTML=`<div class="pimg"><div class="pph" style="background:linear-gradient(135deg,${gr[0]} 0%,${gr[1]} 100%)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 4-4 4 4"/><circle cx="8.5" cy="14.5" r="1.5"/></svg><span>${p.name}</span></div><img src="${escAttr(img)}" alt="${escAttr(p.name+' in '+p.an)}" loading="lazy" onerror="this.parentElement.classList.add('img-failed')"><div class="abadge">${p.an}</div><div class="pstat ${st.cls}">${st.txt}</div></div>
+      <div class="pbody"><div class="pname">${p.name}</div><div class="pdev">${p.dev}</div><div class="pprice">${p.price}<span> starting</span></div>
+      <div class="ptags"><span class="ptag pt-t">${p.type}</span><span class="ptag pt-h">Handover ${p.handover}</span>${p.pp!=='—'?`<span class="ptag pt-p">${p.pp}</span>`:''}</div></div>`;
+    grid.appendChild(c);
+  });
+  refreshCollapsibles();
+}
+
+function catIcon(cat){
+  const icons={
+    'Museum':'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    'Theme Park':'<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>',
+    'Sports':'<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>',
+    'Arts Centre':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+    'Wellness Resort':'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    'Retail':'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    'University':'<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    'Cultural':'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    'Hotel':'<rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+    'Mosque':'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'Palace / Museum':'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'Entertainment':'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
+    'Adventure':'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    'International Org':'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    'Park':'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/>',
+    'Retail':'<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>'
+  };
+  return icons[cat]||'<rect x="3" y="3" width="18" height="18" rx="2"/>';
+}
+
+const CAT_COLORS={
+  'Museum':'#1A2B4A','Theme Park':'#6B1A6B','Sports':'#1A4A1A',
+  'Arts Centre':'#4A2A1A','Wellness Resort':'#1A3A4A','Retail':'#4A1A1A',
+  'University':'#2A1A4A','Cultural':'#3A3A1A','Hotel':'#4A3A1A',
+  'Mosque':'#1A3A2A','Palace / Museum':'#1A2B4A','Entertainment':'#4A1A3A',
+  'Adventure':'#3A2A1A','International Org':'#1A2B4A','Park':'#1A4A2A'
+};
+
+function buildLandmarks(){
+  const grid=document.getElementById('lgrid');
+  grid.innerHTML='';
+  const vis=activeArea?LANDMARKS.filter(l=>l.area===activeArea||l.area===null):LANDMARKS;
+  const aname=activeArea?AREAS.find(a=>a.id===activeArea)?.name:null;
+  document.getElementById('lm-tl').textContent=aname?aname+' — Landmarks & Attractions':'Abu Dhabi — Museums, Culture & Destinations';
+  document.getElementById('lm-ct').textContent=vis.length+' landmark'+(vis.length!==1?'s':'');
+  if(!vis.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-size:13px">No landmarks listed for this area.</div>`;
+    refreshCollapsibles();
+    return;
+  }
+  vis.forEach(lm=>{
+    const bg=CAT_COLORS[lm.cat]||'#1A2B4A';
+    const isOp=lm.status==='operating';
+    const img=landmarkImage(lm);
+    const c=document.createElement('div');c.className='lcard';
+    const fallback=`<div class="liph" style="background:linear-gradient(135deg,${bg} 0%,${bg}bb 100%)"><svg viewBox="0 0 24 24" style="stroke:rgba(255,255,255,.3);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round">${catIcon(lm.cat)}</svg></div>`;
+    c.innerHTML=`<div class="limg">${fallback}<img src="${escAttr(img)}" alt="${escAttr(lm.name)}" loading="lazy" onerror="this.parentElement.classList.add('img-failed')"><div class="${isOp?'lt-op':'lt-up'} ltag">${isOp?'Operating':'Upcoming'}</div><div class="lcatbadge">${lm.cat}</div></div>
+      <div class="lbody"><div class="lname">${lm.name}</div><div class="lloc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${lm.loc}</div><div class="ldesc">${lm.desc}</div></div>`;
+    grid.appendChild(c);
+  });
+  refreshCollapsibles();
+}
+
+function selectArea(id){
+  activeArea=id;
+  // Map overlay
+  document.querySelectorAll('.dz').forEach(el=>el.classList.toggle('active',el.dataset.area===id));
+  // Map name label
+  const mn=document.getElementById('mname');
+  if(id){const a=AREAS.find(x=>x.id===id);mn.textContent=a?a.name:'';mn.classList.add('show');}
+  else{mn.classList.remove('show');}
+  // Chips
+  document.querySelectorAll('.chip').forEach(c=>{
+    const cid=c.dataset.id;
+    c.classList.toggle('active',id===null?cid==='all':cid===id);
+  });
+  buildAreaCards();buildProjects();buildLandmarks();
+  if(id){setTimeout(()=>document.getElementById('acg').scrollIntoView({behavior:'smooth',block:'start'}),100);}
+}
+
+// Map overlay click
+document.querySelectorAll('.dz').forEach(el=>{
+  el.addEventListener('click',()=>selectArea(el.dataset.area===activeArea?null:el.dataset.area));
+});
+
+// Fix overlay SVG to match map image dimensions
+function fixOverlay(){
+  const img=document.getElementById('map-img');
+  const overlay=document.getElementById('map-overlay');
+  if(img.complete&&img.naturalHeight){
+    overlay.style.height=img.offsetHeight+'px';
+  }
+}
+document.getElementById('map-img').addEventListener('load',fixOverlay);
+window.addEventListener('resize',fixOverlay);
+setTimeout(fixOverlay,500);
+
+// ══ SEARCH ══
+function buildIdx(){
+  const idx=[];
+  AREAS.forEach(a=>idx.push({a:a.name,n:a.name,s:a.tier,id:a.id}));
+  PROJECTS.forEach(p=>idx.push({a:p.an,n:p.name,s:p.dev,id:p.area}));
+  LANDMARKS.forEach(l=>idx.push({a:l.loc,n:l.name,s:l.cat,id:l.area||''}));
+  return idx;
+}
+const IDX=buildIdx();
+document.getElementById('sbtn').onclick=()=>{document.getElementById('sov').classList.add('open');document.getElementById('sinput').focus();};
+document.getElementById('sov').onclick=e=>{if(e.target===document.getElementById('sov')){document.getElementById('sov').classList.remove('open');document.getElementById('sinput').value='';document.getElementById('sres').innerHTML='';}};
+document.getElementById('sinput').oninput=function(){
+  const q=this.value.trim().toLowerCase();
+  const res=document.getElementById('sres');
+  if(!q){res.innerHTML='';return}
+  const hits=IDX.filter(i=>i.n.toLowerCase().includes(q)||i.a.toLowerCase().includes(q)).slice(0,8);
+  res.innerHTML=hits.length?hits.map(h=>`<div class="sr" onclick="goTo('${h.id}')"><div class="sr-dot"></div><div><div class="sr-area">${h.a}</div><div class="sr-name">${h.n}</div><div class="sr-sub">${h.s}</div></div></div>`).join(''):'<div class="sr"><div class="sr-sub" style="padding:4px 0">No results found</div></div>';
+};
+function goTo(id){
+  document.getElementById('sov').classList.remove('open');
+  document.getElementById('sinput').value='';document.getElementById('sres').innerHTML='';
+  if(id)selectArea(id);
+}
+
+
+function setupCollapsible(shellId,btnId,label){
+  const shell=document.getElementById(shellId);
+  const btn=document.getElementById(btnId);
+  if(!shell||!btn)return;
+  btn.onclick=()=>{
+    const collapsed=shell.classList.toggle('is-collapsed');
+    btn.textContent=collapsed?'Show more '+label:'Show less '+label;
+  };
+}
+function refreshCollapsibles(){
+  requestAnimationFrame(()=>{
+    [['projects-shell','projects-more','projects'],['landmarks-shell','landmarks-more','landmarks']].forEach(([shellId,btnId,label])=>{
+      const shell=document.getElementById(shellId);
+      const btn=document.getElementById(btnId);
+      if(!shell||!btn)return;
+      shell.classList.add('is-collapsed');
+      btn.textContent='Show more '+label;
+      btn.hidden=shell.scrollHeight<=shell.clientHeight+8;
+    });
+  });
+}
+setupCollapsible('projects-shell','projects-more','projects');
+setupCollapsible('landmarks-shell','landmarks-more','landmarks');
+
+// ══ INIT ══
+buildChips();buildAreaCards();buildProjects();buildLandmarks();
+</script>
+</body>
+</html>
